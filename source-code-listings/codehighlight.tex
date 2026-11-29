@@ -1,0 +1,31 @@
+\documentclass{article}
+\usepackage[T1]{fontenc}
+\usepackage{xcolor} % codehighlight 1.0 calls \color, but does not load a color package
+\usepackage{codeverbatim} % grabs the code; codehighlight only typesets what another package grabbed
+\usepackage{codehighlight}
+% The default highlight set changes fonts only: these are the colors of listings.tex
+\hlHLsetDef{std-hlset}{
+  keywd = {1}{\bfseries\color{blue!70!black}},
+  comment = {1}{\itshape\color{green!40!black}}, % class 1: // comments
+  comment = {2}{\itshape\color{green!40!black}}, % class 2: /* comments */
+  string = {1}{\color{red!60!black}},
+}
+\hlSettings{language = java, keywd set = java}
+% There is no ready-made environment: codeverbatim defines one, which hands the code to \hlDisplayV
+% The default base format is \ttfamily\footnotesize: without \frenchspacing, the space after "world." is doubled;
+% without \parindent=0pt, each line is indented and 15pt too wide
+\cvNewEnvironment[verb tl=\javacode]{java}{}{}{%
+  \hlDisplayV[numbers=left, base format=\ttfamily\footnotesize\frenchspacing\setlength{\parindent}{0pt}]{\javacode}}
+\pagestyle{empty}
+\begin{document}
+\begin{java}
+/** Greets the world. */
+public class Hello {
+    private static final int TIMES = 0x1F;
+    @Override
+    public String toString() {
+        return "Hello " + 1.5f; // comment
+    }
+}
+\end{java}
+\end{document}

@@ -1,6 +1,6 @@
 #!/usr/bin/env bash
 # Regenerates the PNG of every MWE in this directory.
-# Requires lualatex (TeX Live 2026 with xlistings and code-link; minted needs Python), pdftoppm (poppler), and convert (ImageMagick).
+# Requires lualatex (TeX Live 2026 with xlistings, code-link, codehighlight, and codeverbatim; minted needs Python), pdftoppm (poppler), and convert (ImageMagick).
 set -euo pipefail
 cd "$(dirname "$0")"
 for tex in *.tex; do

@@ -11,12 +11,30 @@ Sources and images are in [source-code-listings/](source-code-listings/).
 
 ## Considered Options
 
+- [`codehighlight`](https://ctan.org/pkg/codehighlight) (typesets what [`codeverbatim`](https://ctan.org/pkg/codeverbatim) grabs)
 - [`fancyvrb`](https://ctan.org/pkg/fancyvrb) (verbatim only, no highlighting)
 - [`listings`](https://ctan.org/pkg/listings)
 - [`minted`](https://ctan.org/pkg/minted)
 - [`xlistings`](https://ctan.org/pkg/xlistings) (extends `listings`)
 
 ## Pros and Cons of the Options
+
+### `codehighlight`
+
+![Java code with bold blue keywords, green italic comments, and a red string; the annotation, the numbers, and the type name stay black](source-code-listings/codehighlight.png)
+
+Source: [`codehighlight.tex`](source-code-listings/codehighlight.tex)
+
+- Good, because it is pure LaTeX (`expl3`) — no external tools and no `--shell-escape`.
+- Good, because syntax (`\hlLangDef`), keyword lists (`\hlKeysetDef`), formatting (`\hlHLsetDef`), and frame, background, and line numbers (`\hlBasefmtDef`) are separate sets that inherit from each other with `based on`, so one style serves every language.
+- Good, because the predefined languages come in versions (`C.89` to `C.23`, `python.2.7` to `python.3.12`), and `php` builds on `html`: its keywords are highlighted only between `<?php` and `?>`.
+- Bad, because it only typesets code that another package grabbed: environments and inline commands have to be defined with its companion `codeverbatim` (`\cvNewEnvironment`, `\cvSVerbNew`), a float with a caption has to be built by hand, and reading a listing from a file is a future plan.
+- Bad, because the default highlight set changes fonts only (bold keywords, italic comments, slanted strings); the colors of the example are set with `\hlHLsetDef`.
+- Bad, because its highlighting is keyword-based: numbers (`0x1F`, `1.5f`), annotations (`@Override`), and type names such as `String` stay plain.
+- Bad, because it defines 29 languages (no Kotlin, Go, shell, YAML, or XML).
+- Bad, because line numbers (`numbers = left`) always count every line from 1: there is no counterpart to `firstnumber` and `stepnumber` of `listings`.
+- Bad, because it is new (version 1.0 of 2026-11-27) and needs LaTeX 2026-06-01 or newer: an updated TeX Live 2026 has it, an older snapshot, as Overleaf keeps one, does not.
+- Bad, because version 1.0 has rough edges: it calls `\color` without loading `xcolor`, doubles the space after the period of a comment (no `\frenchspacing`), and indents every line by `\parindent`, which makes each line overfull; the example works around all three.
 
 ### `fancyvrb`
 
