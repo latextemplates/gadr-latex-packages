@@ -18,6 +18,13 @@ An ADR that compares visible output has a directory of the same name (e.g. `cita
 Keep the examples minimal and identical except for the option under comparison, so the renders differ only in what the ADR discusses.
 Each option section shows its image and links its source: `![Output in APA style](citation-styles/biblatex-apa.png)` followed by `Source: [`biblatex-apa.tex`](citation-styles/biblatex-apa.tex)`.
 
+## Homepage
+
+<https://latextemplates.github.io/gadr-latex-packages/> is built with [Zensical](https://zensical.org/) from the records; `docs/` is generated and not committed.
+List each new record in `nav` in `zensical.toml`, otherwise the build fails.
+The links to LaTeX Snippets come from the `gadr` and `mwe` fields in its `snippets.config.mjs`.
+Preview: `./prepare-site.py && uvx zensical serve`.
+
 ## Checks
 
 CI runs markdownlint, textlint, typos and vale on every Markdown file; run them locally before pushing where possible.
